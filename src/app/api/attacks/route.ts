@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   const type = searchParams.get("type");
   const country = searchParams.get("country");
 
-  // Build date filter
+  // Build date filter (period="all" disables date filtering)
   const now = new Date();
   const dateFilter = new Date();
   switch (period) {
@@ -25,8 +25,11 @@ export async function GET(request: NextRequest) {
       dateFilter.setDate(now.getDate() - 7);
       break;
     case "30d":
-    default:
       dateFilter.setDate(now.getDate() - 30);
+      break;
+    case "all":
+    default:
+      dateFilter.setFullYear(2000); // no effective date filter
       break;
   }
 

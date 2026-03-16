@@ -11,6 +11,7 @@ interface FiltersProps {
 }
 
 const PERIODS = [
+  { value: "all", label: "All" },
   { value: "24h", label: "24h" },
   { value: "7d", label: "7 days" },
   { value: "30d", label: "30 days" },

@@ -12,7 +12,7 @@ export default function Home() {
   const [selectedAttack, setSelectedAttack] = useState<Attack | null>(null);
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState<AttackFilters>({
-    period: "30d",
+    period: "all",
     types: [],
     country: "",
   });

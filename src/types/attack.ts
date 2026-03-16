@@ -14,6 +14,15 @@ export interface Attack {
   sourceUrl: string;
   publishedAt: string;
   createdAt: string;
+  // CVE / NVD enrichment (optional — only present for admin-approved CVEs)
+  cveId?: string;
+  cvssScore?: number;
+  cvssSeverity?: string;
+  cvssVector?: string;
+  cvssComplexity?: string;
+  cvssPrivileges?: string;
+  cwes?: string[];
+  references?: { url: string; tags?: string[] }[];
 }
 
 export type AttackType = Attack["attackType"];
@@ -27,7 +36,7 @@ export const ATTACK_TYPES: AttackType[] = [
 ];
 
 export interface AttackFilters {
-  period: "24h" | "7d" | "30d";
+  period: "24h" | "7d" | "30d" | "all";
   types: AttackType[];
   country: string;
 }

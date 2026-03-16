@@ -12,6 +12,14 @@ export interface IAttack extends Document {
   sourceUrl: string;
   publishedAt: Date;
   createdAt: Date;
+  cveId?: string;
+  cvssScore?: number;
+  cvssSeverity?: string;
+  cvssVector?: string;
+  cvssComplexity?: string;
+  cvssPrivileges?: string;
+  cwes?: string[];
+  references?: { url: string; tags?: string[] }[];
 }
 
 const AttackSchema = new Schema<IAttack>(
@@ -33,6 +41,15 @@ const AttackSchema = new Schema<IAttack>(
     summary: { type: String, required: true },
     sourceUrl: { type: String, required: true },
     publishedAt: { type: Date, required: true },
+    // CVE / NVD enrichment fields (optional)
+    cveId: { type: String },
+    cvssScore: { type: Number },
+    cvssSeverity: { type: String },
+    cvssVector: { type: String },
+    cvssComplexity: { type: String },
+    cvssPrivileges: { type: String },
+    cwes: [{ type: String }],
+    references: [{ url: { type: String }, tags: [{ type: String }] }],
   },
   { timestamps: true }
 );
